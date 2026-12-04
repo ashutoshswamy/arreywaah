@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T10:18:59.426Z",
+        "reason": "user asked for minimal fonts site-wide; Inter chosen by assistant for that, and Inter Tight is the pasted component's own default"
+      }
+    ]
+  }
+}
