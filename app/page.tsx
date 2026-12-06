@@ -27,7 +27,7 @@ export default function Home() {
       <LightsOut images={projects.map((p) => p.src)}>
         <ServiceScroll />
         {/* "We are Arrey Waah" starts only once the Banani scroll above has finished */}
-        <LazyMount minHeight="calc(100svh * 6)" background="#c8243c">
+        <LazyMount minHeight="calc(100svh * 6)" background="#e50914">
           <HelixRibbonHero
             showNav={false}
             greeting="We are"
@@ -36,12 +36,12 @@ export default function Home() {
             projects={projects}
             count={`( ${projects.length} projects )`}
             bio={company.intro[0]}
-            background="#c8243c"
+            background="#e50914"
             foreground="#f1e6c8"
           />
         </LazyMount>
       </LightsOut>
-      <CTA tear={false} />
+      <CTA owl={false} tear={false} />
     </div>
   )
 }

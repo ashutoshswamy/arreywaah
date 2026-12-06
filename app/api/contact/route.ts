@@ -8,7 +8,12 @@ export async function POST(req: Request) {
   const msg = {
     name: clip(body.name, 100),
     email: clip(body.email, 200),
+    company: clip(body.company, 120),
+    phone: clip(body.phone, 30),
     service: clip(body.service, 100),
+    budget: clip(body.budget, 50),
+    timeline: clip(body.timeline, 50),
+    source: clip(body.source, 50),
     message: clip(body.message, 2000),
   };
   if (!msg.name || !msg.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email)) {

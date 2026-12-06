@@ -20,11 +20,14 @@ export default function Contact() {
       >
         {company.cta}
       </PageHeader>
-      <section className="wrap" style={{ paddingBottom: "clamp(64px, 9vw, 120px)" }}>
+      <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>
         <div className="contact">
           <ContactForm />
-          <SocialLinks className="soc-lg" />
+          <aside className="soc-side">
+            <h2 className="display d-md">Find us</h2>
+            <SocialLinks className="soc-rows" labeled />
+          </aside>
         </div>
         </ScrollTilt>
       </section>

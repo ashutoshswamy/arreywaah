@@ -14,7 +14,7 @@ export default function OurWork() {
   return (
     <>
       <PageHeader title="Our work">{work.intro}</PageHeader>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 96px)" }}>
+      <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>
         <ul className="posters">
           {work.items.map((w, i) => {

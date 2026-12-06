@@ -35,9 +35,7 @@ export function GridPulse() {
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       for (const [k, cell] of lit) {
-        // hue drifts pink to red across the screen, so the trail changes colour as it travels
-        const hue = 335 + ((cell.c * CELL) / w) * 35;
-        ctx.fillStyle = `hsl(${hue} 85% 58% / ${(cell.t * 0.55).toFixed(3)})`;
+        ctx.fillStyle = `hsl(357 92% 47% / ${(cell.t * 0.55).toFixed(3)})`; // Netflix red
         ctx.fillRect(cell.c * CELL, cell.r * CELL, CELL, CELL);
         cell.t *= FADE;
         if (cell.t < 0.02) lit.delete(k);

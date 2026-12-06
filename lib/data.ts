@@ -18,7 +18,6 @@ export const company = {
 export const nav = [
   { href: "/services", label: "Services" },
   { href: "/our-work", label: "Our Work" },
-  { href: "/our-team", label: "Our Team" },
   { href: "/about", label: "About Us" },
 ] as const;
 
@@ -69,7 +68,7 @@ export const services = [
 
 export const work = {
   intro:
-    "At Arrey Waah Entertainment, our work speaks volumes: where imagination meets execution, and creativity knows no bounds. Dive into a world of cinematic marvels and groundbreaking projects that redefine entertainment. Because at Arrey Waah, we don’t just create content; we craft experiences that leave you saying, ‘Arrey Waah!’",
+    "Our work speaks volumes: imagination meets execution. We don’t just create content; we craft experiences that leave you saying, ‘Arrey Waah!’",
   items: [
     { title: "Promotional Track for Marathi Film Ganu", kind: "Film promo", client: "arreywaah" },
     { title: "Shemaroo Music Video: Ganesha, The Vighnaharta", kind: "Music video", client: "arreywaah" },
@@ -88,17 +87,7 @@ export const work = {
 /** photo: path under /public, e.g. "/team/prasad.jpg". Omit and a lettered placeholder shows instead. */
 export type Member = { name: string; role: string; photo?: string };
 
-export const team = {
-  intro:
-    "Meet the maverick geniuses behind the scenes at Arrey Waah Entertainment! More than a team, we are a circus of creative chaos. Directors who dream in pixels, content wizards spinning unforgettable tales: we are rebels on a mission, making your brand the talk of the town with every daring idea.",
-  members: [
-    { name: "Prasad Balan", role: "Founder / Business Head" },
-    { name: "Sagar Parker", role: "Executive Producer" },
-    { name: "Samar Singh", role: "Creative Director" },
-    { name: "Uday Kamble", role: "Creative Producer" },
-    { name: "Vithal Nerurkar", role: "Fine Artist" },
-  ] as Member[],
-} as const;
+export const founder: Member = { name: "Prasad Balan", role: "Founder / Business Head" };
 
 /** "Arrey Waah" written out in other scripts (phonetic transliterations), cycled in the footer. */
 export const brandNames = [

@@ -9,7 +9,7 @@ export default function Services() {
   return (
     <>
       <PageHeader title="Services">Five ways to make your brand impossible to scroll past. Here is how we do it.</PageHeader>
-      <section className="wrap" style={{ paddingBottom: "clamp(64px, 9vw, 120px)" }}>
+      <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ServiceList />
       </section>
       <CTA owl={false} />

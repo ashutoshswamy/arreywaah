@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#c8243c", "#ff4259", "#e5ca19", "#f1e6c8", "#7c5cbf", "#352b47"];
+const COLORS = ["#e50914", "#f6121d", "#e5ca19", "#f1e6c8", "#7c5cbf", "#352b47"];
 
 /** One-shot confetti burst from where the owl sits (centre, 42% down) each time `fire` turns true. No dependency; skipped for reduced motion. */
 export function Confetti({ fire }: { fire: boolean }) {
