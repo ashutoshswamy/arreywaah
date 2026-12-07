@@ -1,41 +1,28 @@
-import Image from "next/image";
 import Link from "next/link";
-import { company } from "@/lib/data";
 
-/** `tear`: jagged edge on top, for pages whose content above is dark; the home page passes false because red meets red there. */
-export function CTA({ owl = true, tear = true }: { owl?: boolean; tear?: boolean }) {
+/** Closing call to action, shared by every page: a dark sticker card with the owl on a yellow disc. */
+export function CTA() {
   return (
-    <>
-      {tear && <div className="tear" aria-hidden style={{ ["--tear" as string]: "var(--red)" }} />}
-      <section className="section" style={{ background: "var(--red)", color: "var(--paper)", paddingBlock: "clamp(64px, 9vw, 120px)" }}>
-        <div className="wrap" style={{ display: "grid", gap: 40, gridTemplateColumns: "minmax(0,1fr)" }}>
-          <div className="reveal" style={{ display: "grid", gap: 28, maxWidth: 900 }}>
-            <h2 className="display d-lg">
-              Ready to elevate
-              <br />
-              your brand?
+    <section className="section cta">
+      <div className="wrap">
+        <div className="panel cta-card reveal">
+          <div className="cta-copy">
+            <h2 className="display cta-h">
+              Ready to elevate <em>your brand?</em>
             </h2>
-            <p className="lead" style={{ color: "var(--paper)" }}>
-              {company.cta}
-            </p>
+            <p className="cta-p">Drop us a message, send a carrier pigeon, or do the funky pigeon dance. We are all ears.</p>
             <div>
-              <Link href="/contact" className="btn btn-on-red">
-                Let’s connect
+              <Link href="/contact" className="btn">
+                Let’s connect →
               </Link>
             </div>
           </div>
+          <div className="cta-art" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/owl/presenting.svg" alt="" width={600} height={500} draggable={false} />
+          </div>
         </div>
-        {owl && (
-        <Image
-          src="/owl.png"
-          alt=""
-          width={512}
-          height={512}
-          aria-hidden
-          style={{ position: "absolute", right: "-4%", bottom: "-12%", width: "min(46vw, 520px)", height: "auto", opacity: 0.18, pointerEvents: "none", transform: "rotate(10deg)" }}
-        />
-        )}
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

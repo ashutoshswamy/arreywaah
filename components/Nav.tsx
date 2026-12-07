@@ -25,7 +25,7 @@ export function Nav() {
       <header className="nav" data-open={open}>
         <div className="wrap nav-in">
           <Link href="/" className="nav-logo" aria-label="Arrey Waah home" onClick={close}>
-            <Image src="/wordmark.png" alt="Arrey Waah.com" width={450} height={95} priority />
+            <Image src="/images/brand/wordmark.png" alt="Arrey Waah.com" width={450} height={95} priority />
           </Link>
 
           <nav className="nav-links" aria-label="Main">

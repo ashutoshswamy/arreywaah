@@ -4,6 +4,7 @@ export const company = {
   name: "Arrey Waah Entertainment",
   short: "Arrey Waah",
   url: "https://arreywaah.com",
+  whatsapp: "919819297333", // country code + number, no + or spaces (wa.me format)
   // Coordinates from the map embedded on arreywaah.com/about-us
   mapUrl: "https://www.google.com/maps?q=19.0106361,72.8364003",
   intro: [
@@ -11,7 +12,6 @@ export const company = {
     "Immerse yourself in a realm where innovation knows no bounds, and every project becomes a transformative journey into the extraordinary.",
     "Here, we don’t just execute tasks; we sculpt dreams into dazzling realities, turning the mundane into pure magic.",
   ],
-  cta: "Ready to elevate your brand to new heights? Let’s connect! Drop us a message, send a carrier pigeon, or break into the funky pigeon dance: we are all ears. At Arrey Waah Entertainment, we don’t just make connections; we create collaborations that sizzle. Let the creative rendezvous begin!",
   about: "Greetings from the avant-garde minds at Arrey Waah Entertainment! We emerged in an era where pixels collided with endless possibilities. Crafting digital experiences is not just a profession; it’s a rebellion against the ordinary. Join us as we rewrite the rules, one creative escapade at a time, for business buffs and the trendsetting cool cats alike.",
 } as const;
 
@@ -31,35 +31,35 @@ export const socials = [
 export const services = [
   {
     name: "360° Brand Solutions",
-    image: "/hero/ad-film.webp",
+    image: "/images/services/ad-film.webp",
     short: "Commercials, corporate films and TV commercials.",
     includes: ["Commercials","Corporate films","TV commercials"],
     body: "Experience a realm where commercials transform into visual symphonies, resonating with your brand’s essence. Corporate films and TV commercials here aren’t just narratives; they’re captivating stories that linger in the minds of your audience.",
   },
   {
     name: "Creative Content Bonanza",
-    image: "/hero/video.webp",
+    image: "/images/services/video.webp",
     short: "Audio, viral videos, photography and animation.",
     includes: ["Audio","Viral videos","Photography","Animation"],
     body: "From mesmerizing audio to viral videos, captivating photography to enchanting animation, we are not just storytellers; we are architects of blockbusters. Brace yourself for content that doesn’t just speak; it roars, making an unforgettable impact.",
   },
   {
     name: "Campaigns That Rock",
-    image: "/hero/campaign.webp",
+    image: "/images/services/campaign.webp",
     short: "Strategic campaigns that shatter expectations.",
     includes: ["Strategic campaigns"],
     body: "We are the orchestrators of strategic campaigns, not just meeting deadlines but shattering expectations. Get campaigns that turn heads, raise eyebrows, and leave everyone exclaiming, “Arrey Waah!” Let’s create waves that echo beyond expectations.",
   },
   {
     name: "Mobile Magic",
-    image: "/hero/mobile.webp",
+    image: "/images/services/mobile.webp",
     short: "Mobile solutions that are revenue generators.",
     includes: ["Mobile solutions","B2B content"],
     body: "Our mobile solutions aren’t just answers; they’re revenue generators. Join us in the content creation revolution, where your B2B business becomes the talk of the town. It’s more than mobile magic; it’s a spellbinding journey to the zenith.",
   },
   {
     name: "Digital Wizardry",
-    image: "/hero/reel.webp",
+    image: "/images/services/reel.webp",
     short: "Social media is our canvas, and we play to win.",
     includes: ["Social media","Facebook","Snapchat"],
     body: "Social media is our canvas, and we play to win. From Facebook fiestas to Snapchat soirees, we are here to make your brand the life of the digital party. Bid farewell to ordinary and usher in SHV 360 magic that captivates and shines!",

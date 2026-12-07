@@ -8,15 +8,19 @@ export async function POST(req: Request) {
   const msg = {
     name: clip(body.name, 100),
     email: clip(body.email, 200),
-    company: clip(body.company, 120),
     phone: clip(body.phone, 30),
-    service: clip(body.service, 100),
+    brand: clip(body.brand, 300),
+    personality: clip(body.personality, 120),
+    audience: clip(body.audience, 300),
+    services: clip(body.services, 300),
+    goal: clip(body.goal, 50),
+    inspiration: clip(body.inspiration, 400),
     budget: clip(body.budget, 50),
     timeline: clip(body.timeline, 50),
+    story: clip(body.story, 2000),
     source: clip(body.source, 50),
-    message: clip(body.message, 2000),
   };
-  if (!msg.name || !msg.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email)) {
+  if (!msg.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email)) {
     return Response.json({ ok: false }, { status: 422 });
   }
 

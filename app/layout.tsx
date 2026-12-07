@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Chatbot } from "@/components/Chatbot";
+import { SpinWheel } from "@/components/SpinWheel";
 import { GridPulse } from "@/components/GridPulse";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { company } from "@/lib/data";
@@ -30,6 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main>{children}</main>
         <Footer />
+        <Chatbot />
+        <SpinWheel />
       </body>
     </html>
   );

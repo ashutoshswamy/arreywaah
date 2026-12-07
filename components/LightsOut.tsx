@@ -18,6 +18,7 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
 
   useEffect(() => {
     // reduced motion only calms the effect (CSS below); the opener itself always plays
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- runs after mount on purpose: the opener must not render during SSR/hydration
     setPhase("dark");
   }, []);
 
@@ -50,8 +51,8 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
     if (phase === "dark") btn.current?.focus();
     if (phase === "lit") {
       // hold on the full owl, then restart the hero and fade the flash out
-      const a = setTimeout(() => setUp(true), 1100);
-      const b = setTimeout(() => setPhase("done"), 1900);
+      const a = setTimeout(() => setUp(true), 1750);
+      const b = setTimeout(() => setPhase("done"), 3000);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
@@ -96,16 +97,19 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
               <img key={i} src={images[i % images.length]} alt="" draggable={false} />
             ))}
           </div>
+          <div className="lo-burst" aria-hidden />
           <div className="lo-body" aria-hidden>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/owl.png" alt="" draggable={false} />
+            <img src="/images/brand/owl.png" alt="" draggable={false} />
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="lo-celebrate" src="/images/owl/celebrating.svg" alt="" draggable={false} />
           <div className="lo-owl" aria-hidden>
             <span className="lo-eye lo-eye-l"><i /></span>
             <span className="lo-eye lo-eye-r"><i /></span>
           </div>
           <div className="lo-copy">
-            <p className="display lo-h">Arrey… it’s dark in here.</p>
+            <p className="display lo-h">Arrey… koi batti laga do bhai!</p>
             <button ref={btn} type="button" className="btn" onClick={on}>
               Switch on the lights
             </button>

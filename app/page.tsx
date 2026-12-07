@@ -2,7 +2,7 @@ import HelixRibbonHero from "@/components/ui/helix-ribbon-hero"
 import { CTA } from "@/components/CTA"
 import { LazyMount } from "@/components/LazyMount"
 import { LightsOut } from "@/components/LightsOut"
-import { ServiceScroll } from "@/components/ServiceScroll"
+import { Hero } from "@/components/Hero"
 import { company, work } from "@/lib/data"
 
 // Stock stills (no thumbnails exist yet): swap for real frames from each film.
@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <div data-home>
       <LightsOut images={projects.map((p) => p.src)}>
-        <ServiceScroll />
+        <Hero />
         {/* "We are Arrey Waah" starts only once the Banani scroll above has finished */}
         <LazyMount minHeight="calc(100svh * 6)" background="#e50914">
           <HelixRibbonHero
@@ -41,7 +41,7 @@ export default function Home() {
           />
         </LazyMount>
       </LightsOut>
-      <CTA owl={false} tear={false} />
+      <CTA />
     </div>
   )
 }

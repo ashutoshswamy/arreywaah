@@ -13,7 +13,7 @@ const clientName = { arreywaah: "Arrey Waah", garnet: "Garnet Interiors & G Art"
 export default function OurWork() {
   return (
     <>
-      <PageHeader title="Our work">{work.intro}</PageHeader>
+      <PageHeader small title="Our work">{work.intro}</PageHeader>
       <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>
         <ul className="posters">
@@ -41,7 +41,7 @@ export default function OurWork() {
         </div>
         </ScrollTilt>
       </section>
-      <CTA owl={false} />
+      <CTA />
     </>
   );
 }

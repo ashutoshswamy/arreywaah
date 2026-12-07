@@ -55,7 +55,6 @@ export interface HelixRibbonHeroProps {
   className?: string
 }
 
-const FONT_HREF = "https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
 const IMG = "https://kedhar-components.pages.dev/helix-ribbon-hero/"
 
 const DEFAULT_PROJECTS: HelixProject[] = [
@@ -224,6 +223,7 @@ export default function HelixRibbonHero({
   // Lay out once the faces are in (or after 2.5 s without them), so the
   // headline is measured once and its intro plays once.
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads matchMedia after mount, so server and client markup match
     setReduced(prefersReduced())
     let live = true
     const go = () => live && setReady(true)
@@ -555,6 +555,7 @@ export default function HelixRibbonHero({
       window.removeEventListener("keydown", onUser)
       window.removeEventListener("scroll", onScroll)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- tiles is derived from projects each render; its length is the intended trigger
   }, [ready, reduced, autoPlay, portrait, greeting, name, ribbon.length, tiles.length])
 
   const letters = (text: string, delay0: number) =>
@@ -585,6 +586,7 @@ export default function HelixRibbonHero({
               {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
             </h2>
             <div ref={portRef} className="hrh-port" hidden={!portrait}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               {portrait && <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />}
             </div>
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
@@ -612,6 +614,7 @@ export default function HelixRibbonHero({
           {tiles.map((pr, i) => (
             <div key={i} className="hrh-card">
               <div className="hrh-card-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
               </div>
               <div className="hrh-cap" style={{ opacity: 0 }}>
