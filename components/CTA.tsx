@@ -8,7 +8,7 @@ export function CTA() {
         <div className="panel cta-card reveal">
           <div className="cta-copy">
             <h2 className="display cta-h">
-              Ready to elevate <em>your brand?</em>
+              Brand ko next level pe <em>le jaana hai?</em>
             </h2>
             <p className="cta-p">Drop us a message, send a carrier pigeon, or do the funky pigeon dance. We are all ears.</p>
             <div>

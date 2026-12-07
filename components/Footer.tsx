@@ -14,7 +14,7 @@ export function Footer() {
         <div className="foot-grid">
           <div className="foot-brand">
             <p className="foot-title">{company.name}</p>
-            <p className="muted">Ready to elevate your brand to new heights? Let’s connect!</p>
+            <p className="muted">Brand ko next level pe le jaana hai? Let’s connect!</p>
             <Link href="/contact" className="btn btn-sm">
               Let’s connect
             </Link>

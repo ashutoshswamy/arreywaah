@@ -88,7 +88,7 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
           data-lit={phase === "lit"}
           data-lenis-prevent
           role="dialog"
-          aria-label="Switch on the lights"
+          aria-label="Batti jala do"
           onPointerMove={aim}
         >
           <div className="lo-stills" aria-hidden>
@@ -111,7 +111,7 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
           <div className="lo-copy">
             <p className="display lo-h">Arrey… koi batti laga do bhai!</p>
             <button ref={btn} type="button" className="btn" onClick={on}>
-              Switch on the lights
+              Batti jala do
             </button>
           </div>
         </div>
