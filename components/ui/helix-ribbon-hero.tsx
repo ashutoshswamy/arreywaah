@@ -34,7 +34,7 @@ export interface HelixRibbonHeroProps {
   /** Empty string: no portrait, the headline is set on its own. */
   portrait?: string
   portraitAlt?: string
-  /** Up to twelve ride the ribbon; the first six fill the closing grid. */
+  /** All ride the ribbon (repeated to at least 14 cards); the first six fill the closing grid. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
@@ -102,6 +102,9 @@ export const PHASE = {
 
 /** Cards per helix turn, and the turn's rise in card heights. */
 export const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 }
+
+/** Cards on the ribbon: two full helix turns. */
+const RIBBON_CARDS = 14
 
 /** Headline lines slide apart: line one right, line two left, by this fraction of the width. */
 export function headline(p: number) {
@@ -215,7 +218,8 @@ export default function HelixRibbonHero({
   const gridRef = React.useRef(null as HTMLDivElement | null)
   // The ribbon's lower end leaves the screen last, while the grid lands, so
   // the grid's six sit at its upper end and are gone before their tiles arrive.
-  const ribbon = projects.slice(0, 12).reverse()
+  // Projects repeat to fill RIBBON_CARDS, so a short list still makes a long reel.
+  const ribbon = Array.from({ length: projects.length ? Math.max(RIBBON_CARDS, projects.length) : 0 }, (_, i) => projects[i % projects.length]).reverse()
   const tiles = projects.slice(0, 6)
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)

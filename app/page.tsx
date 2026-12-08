@@ -24,7 +24,7 @@ const projects = work.items.map((w, i) => ({
 export default function Home() {
   return (
     <div data-home>
-      <LightsOut images={projects.map((p) => p.src)}>
+      <LightsOut>
         <Hero />
         {/* "We are Arrey Waah" starts only once the Banani scroll above has finished */}
         <LazyMount minHeight="calc(100svh * 6)" background="#e50914">

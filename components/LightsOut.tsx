@@ -1,16 +1,19 @@
 "use client";
 
 import { Confetti } from "@/components/Confetti";
+import Image from "next/image";
+// static import: Next serves it as optimized webp/avif, so swapping the PNG just works
+import landingBg from "@/public/images/landing-bg.png";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 type Phase = "pending" | "dark" | "lit" | "done";
 
 /**
  * Hero opener: the page starts in the dark with an owl's eyes following the pointer, and the pointer is a torch
- * that reveals project stills. Only the button switches the lights on (click or Enter); scrolling is blocked; the hero (children) is then
+ * that reveals a wall of service words (landing-bg). Only the button switches the lights on (click or Enter); scrolling is blocked; the hero (children) is then
  * remounted under the fading flash so its own intro plays where it can be seen. Plays on every load of the home page.
  */
-export function LightsOut({ images, children }: { images: string[]; children: ReactNode }) {
+export function LightsOut({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("pending");
   const [up, setUp] = useState(false); // hero restarts once the flash starts to fade
   const root = useRef<HTMLDivElement>(null);
@@ -50,8 +53,8 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
   useEffect(() => {
     if (phase === "dark") btn.current?.focus();
     if (phase === "lit") {
-      // hold on the full owl, then restart the hero and fade the flash out
-      const a = setTimeout(() => setUp(true), 1750);
+      // hold on the celebrating owl, lights flicker out (CSS lo-cut), then restart the hero in the dark just before it fades up
+      const a = setTimeout(() => setUp(true), 2300);
       const b = setTimeout(() => setPhase("done"), 3000);
       return () => {
         clearTimeout(a);
@@ -92,10 +95,7 @@ export function LightsOut({ images, children }: { images: string[]; children: Re
           onPointerMove={aim}
         >
           <div className="lo-stills" aria-hidden>
-            {Array.from({ length: 8 }, (_, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={images[i % images.length]} alt="" draggable={false} />
-            ))}
+            <Image src={landingBg} alt="" fill preload sizes="100vw" draggable={false} />
           </div>
           <div className="lo-burst" aria-hidden />
           <div className="lo-body" aria-hidden>
