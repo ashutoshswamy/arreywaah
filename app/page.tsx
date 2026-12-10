@@ -1,25 +1,19 @@
+import Link from "next/link"
 import HelixRibbonHero from "@/components/ui/helix-ribbon-hero"
 import { CTA } from "@/components/CTA"
 import { LazyMount } from "@/components/LazyMount"
 import { LightsOut } from "@/components/LightsOut"
 import { Hero } from "@/components/Hero"
 import { company, work } from "@/lib/data"
+import { ytId } from "@/lib/youtube"
 
-// Stock stills (no thumbnails exist yet): swap for real frames from each film.
-const stills = [
-  "1485846234645-a62644f84728",
-  "1492691527719-9d1e07e534b4",
-  "1536440136628-849c177e76a1",
-  "1478720568477-152d9b164e26",
-  "1598899134739-24c46f58b8c0",
-  "1574717024653-61fd2cf4d44d",
-  "1440404653325-ab127d49abc1",
-]
-
-const projects = work.items.map((w, i) => ({
-  src: `https://images.unsplash.com/photo-${stills[i % stills.length]}?auto=format&fit=crop&w=900&q=75`,
-  title: w.title,
-}))
+// Real YouTube thumbnails; first 10 videos fill the ribbon (RIBBON_CARDS)
+const projects = work.items
+  .flatMap((w) => {
+    const id = ytId(w.url)
+    return id ? [{ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, title: w.title, video: w.embed === false ? undefined : id }] : []
+  })
+  .slice(0, 10)
 
 export default function Home() {
   return (
@@ -34,11 +28,16 @@ export default function Home() {
             name="Arrey Waah"
             portrait=""
             projects={projects}
-            count={`( ${projects.length} projects )`}
+            count={`( ${work.items.length} projects )`}
             bio={company.intro[0]}
             background="#e50914"
             foreground="#f1e6c8"
           />
+          <div className="home-more">
+            <Link href="/our-work" className="btn btn-on-red">
+              View all of our work →
+            </Link>
+          </div>
         </LazyMount>
       </LightsOut>
       <CTA />

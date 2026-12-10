@@ -67,21 +67,47 @@ export const services = [
   },
 ] as const;
 
+/** embed: false = owner disabled embedding, so the thumbnail opens YouTube instead. */
+type WorkItem = { title: string; kind: string; client: string; url: string; embed?: false };
+
 export const work = {
   intro:
     "Our work speaks volumes: imagination meets execution. We don’t just create content; we craft experiences that leave you saying, ‘Arrey Waah!’",
-  items: [
-    { title: "Promotional Track for Marathi Film Ganu", kind: "Film promo", client: "arreywaah" },
-    { title: "Shemaroo Music Video: Ganesha, The Vighnaharta", kind: "Music video", client: "arreywaah" },
-    { title: "Film Trailer: A Winter Tale at Shimla", kind: "Trailer", client: "arreywaah" },
-    { title: "Sawan Laaye (For Pocket Films)", kind: "Music video", client: "arreywaah" },
-    { title: "G-Art Brand Launch Film", kind: "Brand film", client: "garnet" },
-    { title: "Making (Behind the scene for G Art Film)", kind: "Behind the scenes", client: "garnet" },
-    { title: "Garnet Diwali Meet", kind: "Event film", client: "garnet" },
-  ],
+  items: ([
+    { title: "Karna: Trailer", kind: "Trailer", client: "Sony LIV", url: "https://youtu.be/4wBzqYHh5ng" },
+    { title: "OTT Promo: Hindi South Original", kind: "OTT promo", client: "Arrey Waah", url: "https://youtu.be/3mdAgDEorqo" },
+    { title: "GEC Show: Shark Tank & MasterChef", kind: "Show promo", client: "Arrey Waah", url: "https://youtu.be/yHXzJLpQPOY" },
+    { title: "Gan Gan Ganu (Marathi Film Ganu)", kind: "Music video", client: "Zee", url: "https://youtu.be/zX3jHhGmXSU" },
+    { title: "Ganesha, The Vighnaharta", kind: "Music video", client: "Shemaroo", url: "https://youtu.be/K0yawfjt5z4" },
+    { title: "Film Trailer: A Winter Tale at Shimla", kind: "Trailer", client: "Arrey Waah", url: "https://youtu.be/p-BQ-ZZlnxw" },
+    { title: "Times Anime Promo", kind: "Promo", client: "Times", url: "https://youtu.be/JrCszHyy91M" },
+    { title: "B4U Aflam Generic", kind: "Channel promo", client: "B4U", url: "https://youtu.be/PaYTEpphAMQ" },
+    { title: "One Stop Flix", kind: "Channel promo", client: "Zee", url: "https://youtu.be/TPRkHZrpIlQ" },
+    { title: "Flix of the Day", kind: "Channel promo", client: "Zee", url: "https://youtu.be/6nD_qnYoLRM" },
+    { title: "Creed Promo", kind: "Promo", client: "Arrey Waah", url: "https://youtu.be/Yxr0j4THZpI" },
+    { title: "Little Angels School, Mumbai", kind: "Documentary", client: "Little Angels School", url: "https://youtu.be/BUH32ZqVFhE", embed: false },
+    { title: "Best Cinematography, Kala Ghoda Arts Festival", kind: "Music video", client: "Arrey Waah", url: "https://youtu.be/dEIyADpuOto", embed: false },
+    { title: "Soul in Our Sculptures", kind: "Art film", client: "Arrey Waah", url: "https://youtu.be/ACh9Ctx4dB8" },
+    { title: "Making of Soul in Our Sculptures", kind: "Behind the scenes", client: "Arrey Waah", url: "https://youtu.be/-1cx3pyKwBQ" },
+    { title: "Brand Film", kind: "Brand film", client: "Arrey Waah", url: "https://youtu.be/w56fPGWUk-0" },
+    { title: "Promo Reel", kind: "Promo", client: "Arrey Waah", url: "https://www.instagram.com/tv/CV2r2CsM3eu/" },
+    { title: "20 Scripts, 10 Models", kind: "Digital", client: "FRND App", url: "https://youtu.be/jDZx-ab0ozg" },
+    { title: "FRND App: Edit BTS", kind: "Behind the scenes", client: "FRND App", url: "https://youtu.be/A7vrqPZw3h4" },
+    { title: "FRND App: ₹9 Recharge", kind: "Digital ad", client: "FRND App", url: "https://youtu.be/qcK5hkG8kjM" },
+    { title: "FRND App: Acche Dost", kind: "Short", client: "FRND App", url: "https://youtube.com/shorts/PlCS6z7KbAY" },
+    { title: "FRND App: Download", kind: "Short", client: "FRND App", url: "https://youtube.com/shorts/jsqziHncZnM" },
+    { title: "Celebrating Women of Garnet", kind: "Event film", client: "Garnet Interiors & G Art", url: "https://youtu.be/caZ_OcK41R8" },
+    { title: "Garnet Diwali Party", kind: "Event film", client: "Garnet Interiors & G Art", url: "https://youtu.be/9jEjDMskCCI" },
+    { title: "Event Highlights", kind: "Event film", client: "Arrey Waah", url: "https://www.instagram.com/tv/CYELCRzrhVn/" },
+    { title: "Garnet: Beyond Physical", kind: "Logo animation", client: "Garnet Interiors & G Art", url: "https://youtu.be/JdZgVD0SWeA" },
+    { title: "BDR: Behind the Scenes", kind: "Pharma", client: "BDR", url: "https://youtu.be/0eypt-e1SR0" },
+    { title: "What is Arrey Waah?", kind: "About us", client: "Arrey Waah", url: "https://youtu.be/qPuxHe6XLR4" },
+    { title: "BigRock Customer Spotlight", kind: "Feature", client: "BigRock", url: "https://youtube.com/watch?v=T_FJJr5cjBw" },
+  ] as WorkItem[]),
   profiles: {
     arreywaah: { label: "Watch on Arrey Waah’s Instagram", url: "https://instagram.com/arreywaah.com__" },
     garnet: { label: "Watch on Garnet Interiors & G Art", url: "https://instagram.com/garnetinteriors_gart" },
+    partner: { label: "Our partner: Born South Media", url: "https://www.bornsouthmedia.in/" },
   },
 } as const;
 

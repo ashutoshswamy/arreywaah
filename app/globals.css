@@ -193,7 +193,16 @@ html.lenis body {
   align-items: center;
   gap: 8px;
 }
-.nav .btn-sm {
+.nav /* on the red home ribbon the default red shadow disappears: ink instead */
+.btn-on-red { box-shadow: 6px 6px 0 var(--ink); }
+.btn-on-red:hover { box-shadow: 9px 9px 0 var(--ink); }
+.btn-on-red:active { box-shadow: 2px 2px 0 var(--ink); }
+.home-more {
+  display: flex;
+  justify-content: center;
+  padding: 8px var(--gutter) clamp(56px, 8vw, 96px);
+}
+.btn-sm {
   border-radius: 999px;
   box-shadow: none;
   border-color: var(--red);
@@ -336,6 +345,15 @@ main:not(:has([data-home])) {
   color: var(--bg);
   box-shadow: 9px 9px 0 var(--red);
 }
+/* on the red home ribbon the default red shadow disappears: ink instead */
+.btn-on-red { box-shadow: 6px 6px 0 var(--ink); }
+.btn-on-red:hover { box-shadow: 9px 9px 0 var(--ink); }
+.btn-on-red:active { box-shadow: 2px 2px 0 var(--ink); }
+.home-more {
+  display: flex;
+  justify-content: center;
+  padding: 8px var(--gutter) clamp(56px, 8vw, 96px);
+}
 .btn-sm {
   font-size: 18px;
   padding: 10px 20px;
@@ -382,18 +400,13 @@ main:not(:has([data-home])) {
     animation: rise 0.8s var(--ease) both;
     animation-delay: calc(var(--d, 0) * 90ms);
   }
-  /* one-shot reveal: SmoothScroll adds .in when the block enters view. Hidden only when JS is running (.js). */
+  /* one-shot reveal: SmoothScroll plays a Web Animation when the block enters view. Hidden only when JS is running (.js). */
   .js .reveal {
     opacity: 0;
     transform: translateY(32px);
-    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
   }
-  .js .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
-  /* safety net: if the observer never runs (script error, slow load), show the content anyway */
-  .js .reveal:not(.in) {
+  /* safety net: if the observer never starts (script error, slow load), show the content anyway */
+  .js:not([data-reveal]) .reveal {
     animation: reveal-fallback 0.6s var(--ease) 2.5s forwards;
   }
 }
@@ -536,6 +549,50 @@ main:not(:has([data-home])) {
   height: 100%;
   padding: clamp(22px, 2.8vw, 40px);
 }
+.poster-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-bottom: var(--edge) solid var(--ink);
+  background: #000;
+}
+/* click-to-play thumbnail (components/YouTube.tsx) */
+.yt {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  overflow: hidden;
+}
+.yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yt-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e50914;
+  color: #fff;
+  font-size: 22px;
+}
+.yt:hover .yt-play { background: #000; }
+.yt:focus-visible { outline: 3px solid var(--accent-y); outline-offset: -3px; }
+.poster-ig {
+  aspect-ratio: 4 / 5;
+  background: #fff;
+}
+.poster-video + a {
+  min-height: 0;
+  height: auto;
+  gap: 24px;
+}
 .poster a:focus-visible {
   outline: 3px solid var(--fg);
   outline-offset: -8px;
@@ -562,27 +619,16 @@ main:not(:has([data-home])) {
   .posters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .poster:last-child {
-    grid-column: 1 / -1;
-  }
 }
 @media (min-width: 900px) {
   .posters {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: clamp(32px, 3.6vw, 52px);
   }
-  .poster:nth-child(1) { grid-column: span 7; grid-row: span 2; }
-  .poster:nth-child(2),
-  .poster:nth-child(3) { grid-column: span 5; }
-  .poster:nth-child(4),
-  .poster:nth-child(5),
-  .poster:nth-child(6) { grid-column: span 4; }
-  .poster:nth-child(7) { grid-column: 1 / -1; }
-  .poster:nth-child(1) .poster-title {
+  .poster { grid-column: span 4; }
+  .poster:first-child { grid-column: span 8; grid-row: span 2; }
+  .poster:first-child .poster-title {
     font-size: clamp(22px, 2.4vw, 32px);
-  }
-  .poster:nth-child(7) a {
-    min-height: 200px;
   }
 }
 
@@ -1208,7 +1254,31 @@ body:has(.lo:not([data-lit="true"])) {
 }
 .hero2-sub { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; color: var(--mute); max-width: 36em; margin-top: 20px; }
 .hero2-cta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 36px; }
-.hero2-art { width: 100%; max-height: 70svh; object-fit: contain; }
+/* box matches the svg's aspect so % hotspots stay on the camera and phone */
+.hero2-art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc(70svh * 1580 / 1200));
+  aspect-ratio: 1580 / 1200;
+}
+.hero2-art img { width: 100%; height: 100%; display: block; }
+.hero2-hot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.hero2-hot:focus-visible { outline: 3px solid var(--accent-y); }
+/* thought cloud over the camera / phone while its sound plays; looks like the chat owl's .bot-think */
+.hero2-think {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  animation: hero2-think-in 0.35s cubic-bezier(.2, .75, .25, 1.3) both;
+}
+@keyframes hero2-think-in { from { opacity: 0; transform: translateY(10px) scale(0.85); } }
 .hero2 .btn { font-size: 15px; padding: 11px 20px; }
 
 /* ---------- closing CTA ---------- */
@@ -1294,6 +1364,9 @@ body:has(.lo:not([data-lit="true"])) {
 .bot-think {
   position: relative;
   margin: 0 8px 14px 0;
+}
+.bot-think,
+.hero2-think {
   padding: 8px 14px;
   font-family: var(--font-display);
   font-weight: 700;
@@ -1304,18 +1377,22 @@ body:has(.lo:not([data-lit="true"])) {
   border: 3px solid var(--ink);
   border-radius: 20px;
   box-shadow: 4px 4px 0 var(--red);
-  animation: bot-float 3s ease-in-out infinite;
 }
+.bot-think { animation: bot-float 3s ease-in-out infinite; }
 .bot-think::before,
-.bot-think::after {
+.bot-think::after,
+.hero2-think::before,
+.hero2-think::after {
   content: "";
   position: absolute;
   background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 50%;
 }
-.bot-think::before { width: 14px; height: 14px; right: 22px; bottom: -19px; }
-.bot-think::after { width: 8px; height: 8px; right: 14px; bottom: -31px; }
+.bot-think::before,
+.hero2-think::before { width: 14px; height: 14px; right: 22px; bottom: -19px; }
+.bot-think::after,
+.hero2-think::after { width: 8px; height: 8px; right: 14px; bottom: -31px; }
 @keyframes bot-float { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .bot-think { animation: none; } }
 

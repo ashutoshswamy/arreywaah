@@ -11,6 +11,9 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  * 2. One-shot `.reveal` entrances (IntersectionObserver): a timed ease instead of a scroll-scrubbed one.
  * Reduced motion: neither runs, content is simply visible.
  */
+// blocks already revealed, so a route change doesn't replay ones that persist (e.g. in the layout)
+const shown = new WeakSet<Element>();
+
 export function SmoothScroll() {
   const path = usePathname();
 
@@ -30,17 +33,25 @@ export function SmoothScroll() {
   // runs on every route change so the new page's .reveal blocks are picked up
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = document.querySelectorAll<HTMLElement>(".reveal:not(.in)");
+    // this can run before the page below the layout has hydrated, so it must not touch attributes React
+    // owns (a class change there is a hydration mismatch): the entrance is a Web Animation instead
+    document.documentElement.dataset.reveal = "on"; // turns off the CSS fallback; <html> has suppressHydrationWarning
+    const ease = getComputedStyle(document.documentElement).getPropertyValue("--ease") || "ease-out";
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.classList.add("in");
+          shown.add(e.target);
+          e.target.animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], {
+            duration: 900,
+            easing: ease,
+            fill: "forwards",
+          });
           io.unobserve(e.target);
         }),
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    els.forEach((el) => io.observe(el));
+    document.querySelectorAll(".reveal").forEach((el) => !shown.has(el) && io.observe(el));
     return () => io.disconnect();
   }, [path]);
 

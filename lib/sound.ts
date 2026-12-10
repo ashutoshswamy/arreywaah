@@ -109,3 +109,34 @@ export function playTick() {
   osc.start(t);
   osc.stop(t + 0.05);
 }
+
+const sfx = new Map<string, HTMLAudioElement>();
+const sfxStop = new Map<string, ReturnType<typeof setTimeout>>();
+
+/**
+ * Play a recorded clip from /public, restarting it if it's already playing.
+ * forMs: loop it for that long, then fade it out. Needs a user gesture somewhere on the page first.
+ */
+export function playSfx(src: string, volume = 0.4, forMs?: number) {
+  let a = sfx.get(src);
+  if (!a) sfx.set(src, (a = new Audio(src)));
+  clearTimeout(sfxStop.get(src));
+  a.volume = volume;
+  a.loop = forMs !== undefined;
+  a.currentTime = 0;
+  void a.play().catch(() => {});
+  if (forMs === undefined) return;
+  const clip = a;
+  sfxStop.set(
+    src,
+    setTimeout(() => {
+      // ~400ms fade, then stop
+      const step = setInterval(() => {
+        clip.volume = Math.max(0, clip.volume - volume / 8);
+        if (clip.volume > 0) return;
+        clearInterval(step);
+        clip.pause();
+      }, 50);
+    }, forMs),
+  );
+}

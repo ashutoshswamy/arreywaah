@@ -1,6 +1,59 @@
+"use client"
+
 import Link from "next/link"
+import { useContext, useEffect, useRef, useState } from "react"
+import { LightsOn } from "@/components/LightsOut"
+import { playSfx } from "@/lib/sound"
+
+// Click targets over parts of hero.svg, in % of its viewBox (-90 -65 1580 1200),
+// each with a thought cloud that shows while its sound plays for `ms`.
+const hotspots = [
+  {
+    label: "Camera",
+    sound: "/sounds/camerareel.mpeg",
+    ms: 4000,
+    think: "Lights, camera… rolling!",
+    box: { left: "9%", top: "6%", width: "24%", height: "35%" },
+    cloud: { left: "-2%", top: "-9%" },
+  },
+  {
+    label: "Phone",
+    sound: "/sounds/phonebuzz.mpeg",
+    ms: 2600,
+    think: "Bzzz… client calling!",
+    box: { left: "71%", top: "34%", width: "14%", height: "27%" },
+    cloud: { right: "16%", top: "23%" },
+  },
+]
+type Hotspot = (typeof hotspots)[number]
+const INTRO_MS = 2000 // let the svg's icons pop in first
+const GAP_MS = 700
 
 export function Hero() {
+  const lit = useContext(LightsOn)
+  const [say, setSay] = useState<Hotspot | null>(null)
+  const hide = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  const play = (h: Hotspot) => {
+    playSfx(h.sound, 0.4, h.ms)
+    setSay(h)
+    clearTimeout(hide.current)
+    hide.current = setTimeout(() => setSay(null), h.ms)
+  }
+
+  // once the lights are on: camera rolls, then the phone buzzes
+  useEffect(() => {
+    if (!lit) return
+    const [cam, phone] = hotspots
+    const a = setTimeout(() => play(cam), INTRO_MS)
+    const b = setTimeout(() => play(phone), INTRO_MS + cam.ms + GAP_MS)
+    return () => {
+      clearTimeout(a)
+      clearTimeout(b)
+      clearTimeout(hide.current)
+    }
+  }, [lit])
+
   return (
     <section className="hero2">
       <div>
@@ -15,9 +68,18 @@ export function Hero() {
           <Link href="/our-work" className="btn btn-ghost">See our work</Link>
         </div>
       </div>
-      {/* ponytail: hero visual */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero2-art" src="/images/hero/hero.svg" alt="" draggable={false} />
+      <div className="hero2-art">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/hero/hero.svg" alt="" draggable={false} />
+        {hotspots.map((h) => (
+          <button key={h.label} type="button" className="hero2-hot" style={h.box} aria-label={`Play ${h.label.toLowerCase()} sound`} onClick={() => play(h)} />
+        ))}
+        {say && (
+          <p key={say.label} className="hero2-think" style={say.cloud} aria-hidden>
+            {say.think}
+          </p>
+        )}
+      </div>
     </section>
   )
 }

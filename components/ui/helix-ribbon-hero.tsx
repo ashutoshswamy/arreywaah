@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { YouTube } from "@/components/YouTube"
 
 /**
  * HelixRibbonHero — a portfolio hero on a flat colour field. The name lands
@@ -20,6 +21,8 @@ export type HelixProject = {
   src: string
   /** Caption under the card in the closing grid. */
   title: string
+  /** YouTube id: the closing-grid tile becomes a click-to-play player. */
+  video?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -168,7 +171,7 @@ const CSS = [
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#eee}",
-  ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
+  ".hrh-card-img img,.hrh-card-img iframe,.hrh-card-img .yt{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border:0}",
   ".hrh-cap{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-cap span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}",
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
@@ -446,6 +449,8 @@ export default function HelixRibbonHero({
         const el = cards[i]
         const slot = L.slot[i]
         const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
+        // only a landed tile takes clicks; the grid layer sits over the whole stage
+        el.style.pointerEvents = t >= 1 ? "auto" : "none"
         if (t <= 0) {
           el.style.opacity = "0"
           continue
@@ -618,8 +623,12 @@ export default function HelixRibbonHero({
           {tiles.map((pr, i) => (
             <div key={i} className="hrh-card">
               <div className="hrh-card-img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                {pr.video ? (
+                  <YouTube id={pr.video} title={pr.title} />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                )}
               </div>
               <div className="hrh-cap" style={{ opacity: 0 }}>
                 <span>{pr.title}</span>

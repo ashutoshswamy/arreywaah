@@ -5,9 +5,12 @@ import { playClapSound, preloadClap } from "@/lib/sound";
 import Image from "next/image";
 // static import: Next serves it as optimized webp/avif, so swapping the PNG just works
 import landingBg from "@/public/images/landing-bg.png";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type Phase = "pending" | "dark" | "lit" | "done";
+
+/** false while the hero sits behind the opener; true once it's on screen (and the click has unlocked audio). */
+export const LightsOn = createContext(true);
 
 /**
  * Hero opener: the page starts in the dark with an owl's eyes following the pointer, and the pointer is a torch
@@ -87,7 +90,9 @@ export function LightsOut({ children }: { children: ReactNode }) {
   return (
     <>
       {/* the hero restarts when the lights come on so its intro plays on screen */}
-      <Fragment key={up || phase === "done" ? "lit" : "dark"}>{children}</Fragment>
+      <LightsOn.Provider key={up || phase === "done" ? "lit" : "dark"} value={up || phase === "done"}>
+        {children}
+      </LightsOn.Provider>
       {/* stays true after the flash ends ("done"), so the burst runs its full course instead of being cut off mid-air */}
       <Confetti fire={phase === "lit" || phase === "done"} />
       {phase !== "done" && (
