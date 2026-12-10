@@ -2,9 +2,13 @@
 
 import { Confetti } from "@/components/Confetti";
 import Image from "next/image";
+import { Bangers } from "next/font/google";
 // static import: Next serves it as optimized webp/avif, so swapping the PNG just works
 import landingBg from "@/public/images/landing-bg.png";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+
+// comic lettering for the bark sign only
+const bangers = Bangers({ weight: "400", subsets: ["latin"], variable: "--font-comic" });
 
 type Phase = "pending" | "dark" | "lit" | "done";
 
@@ -87,7 +91,7 @@ export function LightsOut({ children }: { children: ReactNode }) {
       {phase !== "done" && (
         <div
           ref={root}
-          className="lo"
+          className={`lo ${bangers.variable}`}
           data-lit={phase === "lit"}
           data-lenis-prevent
           role="dialog"
