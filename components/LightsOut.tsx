@@ -99,13 +99,6 @@ export function LightsOut({ children }: { children: ReactNode }) {
           </div>
           <div className="lo-burst" aria-hidden />
           <div className="lo-body" aria-hidden>
-            {/* the branch sits behind the owl so its talons overlap the bark */}
-            <svg className="lo-branch" viewBox="0 0 600 60" preserveAspectRatio="none">
-              <path d="M8 15 C150 11 450 11 592 15 C600 22 600 36 592 43 C450 47 150 47 8 43 C0 36 0 22 8 15 Z" fill="#3a2418" stroke="#080708" strokeWidth="4" strokeLinejoin="round" />
-              <path d="M40 27 C100 25 160 29 220 27 M260 25 C330 28 380 24 450 26 M480 24 C520 23 560 24 580 23 M120 37 C160 35 190 38 230 36" fill="none" stroke="#1e120b" strokeWidth="3" strokeLinecap="round" />
-              <ellipse cx="380" cy="34" rx="12" ry="5" fill="#5a3826" stroke="#080708" strokeWidth="3" />
-              <path d="M470 13 C490 4 505 0 520 -8" fill="none" stroke="#080708" strokeWidth="5" strokeLinecap="round" />
-            </svg>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/brand/owl.png" alt="" draggable={false} />
           </div>
@@ -116,7 +109,15 @@ export function LightsOut({ children }: { children: ReactNode }) {
             <span className="lo-eye lo-eye-r"><i /></span>
           </div>
           <div className="lo-copy">
-            <p className="display lo-h">Arrey… koi batti laga do bhai!</p>
+            <p className="display lo-h">
+              {/* the branch the owl sits on, stretched behind the words; viewBox crops to the bark so its top edge is the p's top edge */}
+              <svg className="lo-branch" viewBox="0 11 600 36" preserveAspectRatio="none" aria-hidden>
+                <path d="M8 15 C150 11 450 11 592 15 C600 22 600 36 592 43 C450 47 150 47 8 43 C0 36 0 22 8 15 Z" fill="#3a2418" stroke="#080708" strokeWidth="4" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path d="M40 27 C100 25 160 29 220 27 M260 25 C330 28 380 24 450 26 M480 24 C520 23 560 24 580 23 M120 37 C160 35 190 38 230 36" fill="none" stroke="#1e120b" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <path d="M470 13 C490 4 505 0 520 -8" fill="none" stroke="#080708" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              </svg>
+              Arrey… koi batti laga do bhai!
+            </p>
             <button ref={btn} type="button" className="btn" onClick={on}>
               Batti jala do
             </button>
