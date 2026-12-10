@@ -26,8 +26,9 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const name = clip(body?.name, 100);
   const email = clip(body?.email, 200);
+  const meaning = clip(body?.meaning, 2000);
   if (clip(body?.website, 10)) return Response.json({ ok: true, index: 3 }); // honeypot: pretend, no prize
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ ok: false }, { status: 422 });
+  if (!meaning || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ ok: false }, { status: 422 });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (limited(ip)) return Response.json({ ok: false, error: "Too many spins. Try again later." }, { status: 429 });
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   const code = prize.win ? `AW-${Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(32)]).join("")}` : "";
 
   // Same webhook as the contact form: the team receives every issued code, which is how a code is later verified.
-  const msg = { type: "spin", name, email, prize: prize.label, code };
+  const msg = { type: "spin", name, email, meaning, prize: prize.label, code };
   const hook = process.env.CONTACT_WEBHOOK_URL;
   if (hook) {
     const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) }).catch(() => null);

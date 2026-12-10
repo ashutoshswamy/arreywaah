@@ -6,7 +6,7 @@ import { Confetti } from "@/components/Confetti";
 import { prizes } from "@/lib/spin";
 
 type Result = { label: string; win: boolean; name: string; date: string };
-const KEY = "aw-spin-2";
+const KEY = "aw-spin-3"; // bumped when the meaning question was added: older saved spins never answered it
 const N = prizes.length;
 const SLICE = 360 / N;
 const C = 150; // wheel centre in the 300x300 viewBox
@@ -45,28 +45,22 @@ function Label({ i, text }: { i: number; text: string }) {
   );
 }
 
-/** Floating "Spin & win" tab (bottom left) that opens a prize wheel. The server picks the prize; the wheel just animates to it. */
+/** Inline prize wheel (lives on /arrey-waah). The server picks the prize; the wheel just animates to it. */
 export function SpinWheel() {
-  const [open, setOpen] = useState(false);
   const [rot, setRot] = useState(0);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [celebrate, setCelebrate] = useState(false);
-  // read once; only rendered inside the modal, which opens client-side, so no hydration mismatch
-  const [result, setResult] = useState<Result | null>(() => {
-    try {
-      return typeof window === "undefined" ? null : JSON.parse(localStorage.getItem(KEY) || "null");
-    } catch {
-      return null;
-    }
-  });
+  const [result, setResult] = useState<Result | null>(null);
 
+  // rendered on the server now, so the saved result loads after hydration
   useEffect(() => {
-    if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && !busy && setOpen(false);
-    addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
-  }, [open, busy]);
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved) setResult(saved);
+    } catch {}
+  }, []);
 
   async function spin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -112,16 +106,7 @@ export function SpinWheel() {
 
   return (
     <>
-      <button type="button" className="spin-tab" onClick={() => setOpen(true)}>
-        <span className="spin-tab-dot" aria-hidden /> Spin &amp; win
-      </button>
-      {open && (
-        <div className="spin-back" onClick={() => !busy && setOpen(false)} data-lenis-prevent>
-          <div className="panel spin-card" role="dialog" aria-modal="true" aria-label="Spin the wheel for a discount" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="bot-x spin-x" aria-label="Close" onClick={() => setOpen(false)} disabled={busy}>
-              ×
-            </button>
-
+      <div className="panel spin-card" aria-label="Spin the wheel for a discount" role="region">
             <div className="spin-stage">
               <span className="spin-pin" aria-hidden />
               <svg className="spin-wheel" viewBox="0 0 300 300" style={{ transform: `rotate(${rot}deg)` }} aria-hidden>
@@ -162,7 +147,7 @@ export function SpinWheel() {
                       <p className="spin-tag">Hoot!</p>
                       <h2 className="display spin-h">Better luck <em>next time</em></h2>
                       <p className="spin-note">No discount this round, but we’d still love to hear your idea.</p>
-                      <Link href="/contact" className="btn" onClick={() => setOpen(false)}>
+                      <Link href="/contact" className="btn">
                         Say hi →
                       </Link>
                     </>
@@ -171,22 +156,21 @@ export function SpinWheel() {
               ) : (
                 <form className="spin-form" onSubmit={spin}>
                   <p className="spin-tag">Lucky draw</p>
-                  <h2 className="display spin-h">Spin the wheel. <em>Win a discount.</em></h2>
+                  <h2 className="display spin-h">What does <em>Arrey Waah</em> mean to you?</h2>
+                  <textarea name="meaning" required maxLength={2000} placeholder="A moment, a feeling, a memory…" aria-label="What Arrey Waah means to you" disabled={busy} />
                   <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" aria-label="Your name" disabled={busy} />
                   <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Email" aria-label="Email" disabled={busy} />
                   <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
                   {err && <p role="alert" className="form-err">{err}</p>}
                   <button className="btn" type="submit" disabled={busy}>
-                    {busy ? "Spinning…" : "Spin the wheel"}
+                    {busy ? "Spinning…" : "Share & spin"}
                   </button>
-                  <p className="spin-note">One spin per person. Your email is only used to send you the offer.</p>
+                  <p className="spin-note">Share yours, then spin for a discount. One spin per person.</p>
                 </form>
               )}
             </div>
-          </div>
-        </div>
-      )}
-      <Confetti fire={celebrate && open} />
+      </div>
+      <Confetti fire={celebrate} />
     </>
   );
 }

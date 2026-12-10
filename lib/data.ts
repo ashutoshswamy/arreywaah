@@ -19,6 +19,7 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/our-work", label: "Our Work" },
   { href: "/about", label: "About Us" },
+  { href: "/arrey-waah", label: "Arrey Waah?" },
 ] as const;
 
 export const socials = [

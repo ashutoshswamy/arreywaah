@@ -103,8 +103,8 @@ export const PHASE = {
 /** Cards per helix turn, and the turn's rise in card heights. */
 export const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 }
 
-/** Cards on the ribbon: two full helix turns. */
-const RIBBON_CARDS = 14
+/** Cards on the ribbon: about one and a half helix turns. */
+const RIBBON_CARDS = 10
 
 /** Headline lines slide apart: line one right, line two left, by this fraction of the width. */
 export function headline(p: number) {

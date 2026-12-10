@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Closing call to action, shared by every page: a dark sticker card with the owl on a yellow disc. */
+/** Closing call to action, shared by every page: a dark sticker card with the owl beside it. */
 export function CTA() {
   return (
     <section className="section cta">
