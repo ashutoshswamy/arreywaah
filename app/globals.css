@@ -1033,7 +1033,7 @@ main:not(:has([data-home])) {
   font-family: var(--font-comic);
   font-weight: 400;
   letter-spacing: 0.04em;
-  font-size: clamp(28px, 4.6vw, 52px);
+  font-size: clamp(24px, 3.8vw, 42px);
   position: relative;
   isolation: isolate;
   padding: 0.45em 1.1em;
