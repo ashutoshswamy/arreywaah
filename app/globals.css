@@ -686,7 +686,7 @@ main:not(:has([data-home])) {
   text-wrap: balance;
 }
 .ab-big { font-size: clamp(18px, 2vw, 28px); }
-.ab-mid { font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; }
+.ab-mid { font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; margin: 0; }
 .ab-tile .lead { font-weight: 500; max-width: none; font-size: 13.5px; }
 .ab-photo { padding: 0; gap: 0; }
 .ab-photo .pp { flex: 1; aspect-ratio: auto; min-height: 280px; border-bottom: var(--edge) solid var(--fg); }
@@ -912,7 +912,7 @@ main:not(:has([data-home])) {
 }
 .foot-col ul:not(.soc) {
   display: grid;
-  gap: 10px;
+  gap: 2px;
   margin-top: 16px;
   list-style: none;
   padding: 0;
@@ -921,6 +921,23 @@ main:not(:has([data-home])) {
   color: var(--mute);
   transition: color 0.2s var(--ease);
 }
+/* 29px tall tap targets (WCAG 2.5.8 wants 24+); the list gap shrinks to keep the same spacing */
+.foot-col ul:not(.soc) a,
+.foot-map {
+  display: inline-block;
+  padding-block: 4px;
+}
+/* ---------- 404 ---------- */
+.nf {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 64px;
+}
+.nf-in { display: grid; justify-items: center; gap: 20px; max-width: 34rem; }
+.nf img { width: clamp(160px, 40vw, 260px); height: auto; }
+.nf-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .foot-base {
   display: flex;
   flex-wrap: wrap;
@@ -1118,11 +1135,10 @@ main:not(:has([data-home])) {
   0%, 92%, 100% { transform: scaleY(0); }
   95% { transform: scaleY(1); }
 }
-/* flash to cream, hold on the waving owl, (lo-cut kills the lights), then the page comes up out of the dark */
+/* fade up to the site's dark purple (no light flash), hold on the waving owl, (lo-cut kills the lights), then the page comes up out of the dark */
 @keyframes lo-on {
   0% { background: #050407; opacity: 1; }
-  10% { background: var(--paper); opacity: 1; }
-  32% { background: var(--bg); opacity: 1; }
+  20% { background: var(--bg); opacity: 1; }
   82% { background: var(--bg); opacity: 1; }
   100% { background: var(--bg); opacity: 0; }
 }
@@ -1181,7 +1197,7 @@ main:not(:has([data-home])) {
   opacity: 1;
   animation: lo-pop 0.6s var(--ease) 0.1s both;
 }
-/* lit: after the cream flash the field settles to the site's dark purple with soft yellow sunburst rays */
+/* lit: the field settles to the site's dark purple with soft yellow sunburst rays */
 .lo-burst {
   position: absolute;
   left: 50%;

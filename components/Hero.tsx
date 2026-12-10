@@ -41,15 +41,18 @@ export function Hero() {
     hide.current = setTimeout(() => setSay(null), h.ms)
   }
 
-  // once the lights are on: camera rolls, then the phone buzzes
+  // once the lights are on: camera rolls, then the phone buzzes, on repeat while the hero is mounted
   useEffect(() => {
     if (!lit) return
-    const [cam, phone] = hotspots
-    const a = setTimeout(() => play(cam), INTRO_MS)
-    const b = setTimeout(() => play(phone), INTRO_MS + cam.ms + GAP_MS)
+    let t: ReturnType<typeof setTimeout>
+    const step = (i: number) => {
+      const h = hotspots[i]
+      play(h)
+      t = setTimeout(() => step((i + 1) % hotspots.length), h.ms + GAP_MS)
+    }
+    t = setTimeout(() => step(0), INTRO_MS)
     return () => {
-      clearTimeout(a)
-      clearTimeout(b)
+      clearTimeout(t)
       clearTimeout(hide.current)
     }
   }, [lit])

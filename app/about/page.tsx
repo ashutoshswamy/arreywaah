@@ -30,12 +30,10 @@ export default function About() {
             </div>
           </div>
           <div className="panel panel-ink ab-tile ab-c reveal">
-            <p className="ab-tag">Our approach</p>
-            <p className="ab-mid">{company.intro[1]}</p>
+            <blockquote className="ab-mid">“{company.quotes[0]}”</blockquote>
           </div>
           <div className="panel panel-yellow ab-tile ab-d reveal">
-            <p className="ab-tag">Our magic</p>
-            <p className="ab-mid">{company.intro[2]}</p>
+            <blockquote className="ab-mid">“{company.quotes[1]}”</blockquote>
           </div>
           <div className="panel panel-ink ab-tile ab-e reveal">
             <p className="ab-tag">Our story</p>

@@ -12,6 +12,11 @@ export const company = {
     "Immerse yourself in a realm where innovation knows no bounds, and every project becomes a transformative journey into the extraordinary.",
     "Here, we don’t just execute tasks; we sculpt dreams into dazzling realities, turning the mundane into pure magic.",
   ],
+  // About page quote tiles: replace with the client's quotes
+  quotes: [
+    "Quote one goes here.",
+    "Quote two goes here.",
+  ],
   about: "Greetings from the avant-garde minds at Arrey Waah Entertainment! We emerged in an era where pixels collided with endless possibilities. Crafting digital experiences is not just a profession; it’s a rebellion against the ordinary. Join us as we rewrite the rules, one creative escapade at a time, for business buffs and the trendsetting cool cats alike.",
 } as const;
 
@@ -74,17 +79,11 @@ export const work = {
   intro:
     "Our work speaks volumes: imagination meets execution. We don’t just create content; we craft experiences that leave you saying, ‘Arrey Waah!’",
   items: ([
-    { title: "Karna: Trailer", kind: "Trailer", client: "Sony LIV", url: "https://youtu.be/4wBzqYHh5ng" },
-    { title: "OTT Promo: Hindi South Original", kind: "OTT promo", client: "Arrey Waah", url: "https://youtu.be/3mdAgDEorqo" },
-    { title: "GEC Show: Shark Tank & MasterChef", kind: "Show promo", client: "Arrey Waah", url: "https://youtu.be/yHXzJLpQPOY" },
+    { title: "What is Arrey Waah?", kind: "About us", client: "Arrey Waah", url: "https://youtu.be/qPuxHe6XLR4" },
     { title: "Gan Gan Ganu (Marathi Film Ganu)", kind: "Music video", client: "Zee", url: "https://youtu.be/zX3jHhGmXSU" },
     { title: "Ganesha, The Vighnaharta", kind: "Music video", client: "Shemaroo", url: "https://youtu.be/K0yawfjt5z4" },
     { title: "Film Trailer: A Winter Tale at Shimla", kind: "Trailer", client: "Arrey Waah", url: "https://youtu.be/p-BQ-ZZlnxw" },
-    { title: "Times Anime Promo", kind: "Promo", client: "Times", url: "https://youtu.be/JrCszHyy91M" },
     { title: "B4U Aflam Generic", kind: "Channel promo", client: "B4U", url: "https://youtu.be/PaYTEpphAMQ" },
-    { title: "One Stop Flix", kind: "Channel promo", client: "Zee", url: "https://youtu.be/TPRkHZrpIlQ" },
-    { title: "Flix of the Day", kind: "Channel promo", client: "Zee", url: "https://youtu.be/6nD_qnYoLRM" },
-    { title: "Creed Promo", kind: "Promo", client: "Arrey Waah", url: "https://youtu.be/Yxr0j4THZpI" },
     { title: "Little Angels School, Mumbai", kind: "Documentary", client: "Little Angels School", url: "https://youtu.be/BUH32ZqVFhE", embed: false },
     { title: "Best Cinematography, Kala Ghoda Arts Festival", kind: "Music video", client: "Arrey Waah", url: "https://youtu.be/dEIyADpuOto", embed: false },
     { title: "Soul in Our Sculptures", kind: "Art film", client: "Arrey Waah", url: "https://youtu.be/ACh9Ctx4dB8" },
@@ -101,7 +100,6 @@ export const work = {
     { title: "Event Highlights", kind: "Event film", client: "Arrey Waah", url: "https://www.instagram.com/tv/CYELCRzrhVn/" },
     { title: "Garnet: Beyond Physical", kind: "Logo animation", client: "Garnet Interiors & G Art", url: "https://youtu.be/JdZgVD0SWeA" },
     { title: "BDR: Behind the Scenes", kind: "Pharma", client: "BDR", url: "https://youtu.be/0eypt-e1SR0" },
-    { title: "What is Arrey Waah?", kind: "About us", client: "Arrey Waah", url: "https://youtu.be/qPuxHe6XLR4" },
     { title: "BigRock Customer Spotlight", kind: "Feature", client: "BigRock", url: "https://youtube.com/watch?v=T_FJJr5cjBw" },
   ] as WorkItem[]),
   profiles: {
