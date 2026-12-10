@@ -12,7 +12,7 @@ const [, origin, statement, invite] = company.about.split(/(?<=[.!])\s+/);
 export default function About() {
   return (
     <>
-      <PageHeader small title="About us">{statement}</PageHeader>
+      <PageHeader title="About us">{statement}</PageHeader>
 
       <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>

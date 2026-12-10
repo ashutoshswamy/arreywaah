@@ -10,7 +10,7 @@ export default function ArreyWaah() {
       <PageHeader
         title={
           <>
-            What’s your <span className="y">Arrey Waah</span>?
+            What’s your <span className="y">Arrey Waah</span> moment?
           </>
         }
       >

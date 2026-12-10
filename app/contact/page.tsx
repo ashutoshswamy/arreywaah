@@ -10,7 +10,6 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-       
         title={
           <>
             Let’s <span className="y">connect</span>

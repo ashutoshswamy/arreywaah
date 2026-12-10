@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Confetti } from "@/components/Confetti";
+import { ScrollTilt } from "@/components/ui/container-scroll-animation";
 import { prizes } from "@/lib/spin";
+import { playTick, unlockAudio } from "@/lib/sound";
 
 type Result = { label: string; win: boolean; name: string; date: string };
 const KEY = "aw-spin-3"; // bumped when the meaning question was added: older saved spins never answered it
 const N = prizes.length;
 const SLICE = 360 / N;
 const C = 150; // wheel centre in the 300x300 viewBox
-const R = 132; // slice radius (the rim sits outside it)
-const FILLS = ["var(--red)", "var(--accent-y)", "var(--bg-3)"] as const;
-const INKS = ["var(--paper)", "var(--ink)", "var(--fg)"] as const;
+const R = 126; // slice radius (the red bulb rim sits outside it)
+// candy slices, all light enough for ink lettering
+const FILLS = ["#ffd23f", "#29b6f6", "#f15bb5", "#ff9f1c", "#a06cf0", "#fff1cc"] as const;
 
 const pt = (deg: number, r: number) => {
   const a = ((deg - 90) * Math.PI) / 180;
@@ -30,15 +32,15 @@ function Label({ i, text }: { i: number; text: string }) {
   const words = text.split(" ");
   const lines = pct ? null : [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")].filter(Boolean);
   return (
-    <g transform={`rotate(${mid} ${C} ${C})`} fill={INKS[i % 3]} fontFamily="var(--font-display)" fontWeight="700" textAnchor="middle">
+    <g transform={`rotate(${mid} ${C} ${C})`} fill="var(--ink)" fontFamily="var(--font-comic)" textAnchor="middle">
       {pct ? (
         <>
-          <text x={C} y={C - 78} fontSize="26">{pct[1]}</text>
-          <text x={C} y={C - 62} fontSize="11" letterSpacing="2">OFF</text>
+          <text x={C} y={C - 74} fontSize="24">{pct[1]}</text>
+          <text x={C} y={C - 59} fontSize="11" letterSpacing="2">OFF</text>
         </>
       ) : (
         lines!.map((l, n) => (
-          <text key={n} x={C} y={C - 84 + n * 14} fontSize="12">{l}</text>
+          <text key={n} x={C} y={C - 88 + n * 13} fontSize="10" letterSpacing="0.5">{l}</text>
         ))
       )}
     </g>
@@ -52,6 +54,37 @@ export function SpinWheel() {
   const [err, setErr] = useState("");
   const [celebrate, setCelebrate] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const wheel = useRef<SVGSVGElement>(null);
+  const ticking = useRef(0); // rAF id of the peg-tick loop
+
+  useEffect(() => () => cancelAnimationFrame(ticking.current), []);
+
+  // a tick each time a rim bulb (the pegs, every 15deg) passes the pointer, read from the wheel's live rotation
+  // so the clicks slow down with the CSS ease-out
+  function tickWhileSpinning(ms: number) {
+    const el = wheel.current;
+    if (!el) return;
+    const angle = () => {
+      const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      return (Math.atan2(m.b, m.a) * 180) / Math.PI;
+    };
+    const end = performance.now() + ms;
+    let prev = angle();
+    let turned = 0;
+    let pegs = 0;
+    const loop = () => {
+      const a = angle();
+      turned += Math.abs((((a - prev) % 360) + 540) % 360 - 180);
+      prev = a;
+      const now = Math.floor(turned / 15);
+      if (now > pegs) {
+        pegs = now;
+        playTick();
+      }
+      if (performance.now() < end) ticking.current = requestAnimationFrame(loop);
+    };
+    ticking.current = requestAnimationFrame(loop);
+  }
 
   // rendered on the server now, so the saved result loads after hydration
   useEffect(() => {
@@ -67,6 +100,7 @@ export function SpinWheel() {
     if (busy) return;
     setErr("");
     setBusy(true);
+    unlockAudio(); // inside the submit gesture, so the ticks may play once the server answers
     try {
       const form = Object.fromEntries(new FormData(e.currentTarget));
       const res = await fetch("/api/spin", {
@@ -80,6 +114,7 @@ export function SpinWheel() {
       const jitter = (Math.random() - 0.5) * SLICE * 0.6;
       setRot(360 * 6 - (data.index * SLICE + SLICE / 2 + jitter));
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      tickWhileSpinning(still ? 300 : 5100);
       setTimeout(() => {
         const r = {
           label: prizes[data.index].label,
@@ -106,18 +141,31 @@ export function SpinWheel() {
 
   return (
     <>
+      {/* only the card tilts: the confetti canvas is position: fixed and a transformed ancestor would trap it */}
+      <ScrollTilt>
       <div className="panel spin-card" aria-label="Spin the wheel for a discount" role="region">
             <div className="spin-stage">
-              <span className="spin-pin" aria-hidden />
-              <svg className="spin-wheel" viewBox="0 0 300 300" style={{ transform: `rotate(${rot}deg)` }} aria-hidden>
-                <circle cx={C} cy={C} r="146" fill="var(--ink)" />
+              <span className="spin-burst" aria-hidden>Spin &amp; win!</span>
+              <svg className="spin-pin" viewBox="0 0 40 44" aria-hidden>
+                <path d="M6 4 H34 Q40 4 37 10 L23 38 Q20 44 17 38 L3 10 Q0 4 6 4 Z" fill="var(--red)" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+                <circle cx="20" cy="13" r="4.5" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
+              </svg>
+              <svg ref={wheel} className="spin-wheel" viewBox="0 0 300 300" style={{ transform: `rotate(${rot}deg)` }} aria-hidden>
+                <defs>
+                  {/* comic halftone over the slices */}
+                  <pattern id="spin-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="1.1" fill="#fff" opacity="0.35" />
+                  </pattern>
+                </defs>
+                <circle cx={C} cy={C} r="147" fill="var(--red)" stroke="var(--ink)" strokeWidth="3" />
                 {Array.from({ length: 24 }, (_, n) => {
-                  const [x, y] = pt(n * 15, 139);
-                  return <circle key={n} className="spin-bulb" data-odd={n % 2} cx={x} cy={y} r="3.2" />;
+                  const [x, y] = pt(n * 15 + 7.5, 137);
+                  return <circle key={n} className="spin-bulb" data-odd={n % 2} cx={x} cy={y} r="4.2" stroke="var(--ink)" strokeWidth="1.5" />;
                 })}
                 {prizes.map((p, i) => (
-                  <path key={p.label} d={wedge(i)} fill={FILLS[i % 3]} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+                  <path key={p.label} d={wedge(i)} fill={FILLS[i % FILLS.length]} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
                 ))}
+                <circle cx={C} cy={C} r={R} fill="url(#spin-dots)" stroke="var(--ink)" strokeWidth="4" />
                 {prizes.map((p, i) => (
                   <Label key={p.label} i={i} text={p.label} />
                 ))}
@@ -170,6 +218,7 @@ export function SpinWheel() {
               )}
             </div>
       </div>
+      </ScrollTilt>
       <Confetti fire={celebrate} />
     </>
   );
